@@ -1,0 +1,22 @@
+# Python / venv
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Model weights & binaries (reproducible via scripts)
+# Keep *.json / metrics, ignore large model weights if desired when pushing to GitHub
+artifacts/pt_model/*.safetensors
+artifacts/pt_model/*.bin
+artifacts/onnx/*.onnx
+
+# Temporary runtime logs
+*.log
+nohup.out

@@ -1,0 +1,350 @@
+{
+  "main_ablation": [
+    {
+      "name": "pytorch_nobatch",
+      "label": "Group 1: PyTorch FP32 (No Batch)",
+      "config": {
+        "MODEL_BACKEND": "pytorch",
+        "ENABLE_BATCHING": "false",
+        "INTRA_OP_THREADS": "4"
+      },
+      "locust": {
+        "request_count": 20979,
+        "failure_count": 0,
+        "rps": 355.4,
+        "avg_ms": 105.54,
+        "median_ms": 110.0,
+        "p95_ms": 120.0,
+        "p99_ms": 120.0,
+        "max_ms": 179.04
+      },
+      "server_metrics": {
+        "backend": "pytorch",
+        "enable_batching": false,
+        "enable_length_bucketing": true,
+        "max_batch_size": 16,
+        "max_wait_ms": 10,
+        "intra_op_threads": 4,
+        "total_requests": 21344,
+        "total_batches": 21321,
+        "avg_batch_size": 1.0,
+        "max_observed_batch_size": 1,
+        "rejected_requests": 0,
+        "queue_depth": 0
+      },
+      "speedup_vs_base": 1.0
+    },
+    {
+      "name": "ort_fp32_nobatch",
+      "label": "Group 2: ORT FP32 (No Batch)",
+      "config": {
+        "MODEL_BACKEND": "ort_fp32",
+        "ENABLE_BATCHING": "false",
+        "INTRA_OP_THREADS": "4"
+      },
+      "locust": {
+        "request_count": 30841,
+        "failure_count": 0,
+        "rps": 522.41,
+        "avg_ms": 62.1,
+        "median_ms": 64.0,
+        "p95_ms": 76.0,
+        "p99_ms": 82.0,
+        "max_ms": 105.16
+      },
+      "server_metrics": {
+        "backend": "ort_fp32",
+        "enable_batching": false,
+        "enable_length_bucketing": true,
+        "max_batch_size": 16,
+        "max_wait_ms": 10,
+        "intra_op_threads": 4,
+        "total_requests": 31325,
+        "total_batches": 31312,
+        "avg_batch_size": 1.0,
+        "max_observed_batch_size": 1,
+        "rejected_requests": 0,
+        "queue_depth": 0
+      },
+      "speedup_vs_base": 1.47
+    },
+    {
+      "name": "ort_int8_nobatch",
+      "label": "Group 3: ORT INT8 (No Batch)",
+      "config": {
+        "MODEL_BACKEND": "ort_int8",
+        "ENABLE_BATCHING": "false",
+        "INTRA_OP_THREADS": "4"
+      },
+      "locust": {
+        "request_count": 27371,
+        "failure_count": 0,
+        "rps": 463.58,
+        "avg_ms": 73.75,
+        "median_ms": 78.0,
+        "p95_ms": 96.0,
+        "p99_ms": 100.0,
+        "max_ms": 136.91
+      },
+      "server_metrics": {
+        "backend": "ort_int8",
+        "enable_batching": false,
+        "enable_length_bucketing": true,
+        "max_batch_size": 16,
+        "max_wait_ms": 10,
+        "intra_op_threads": 4,
+        "total_requests": 27775,
+        "total_batches": 27760,
+        "avg_batch_size": 1.0,
+        "max_observed_batch_size": 1,
+        "rejected_requests": 0,
+        "queue_depth": 0
+      },
+      "speedup_vs_base": 1.3
+    },
+    {
+      "name": "ort_int8_naive_batch_w10",
+      "label": "Group 4: ORT INT8 + Naive Batch (w=10ms)",
+      "config": {
+        "MODEL_BACKEND": "ort_int8",
+        "ENABLE_BATCHING": "true",
+        "ENABLE_LENGTH_BUCKETING": "false",
+        "MAX_BATCH_SIZE": "16",
+        "MAX_WAIT_MS": "10",
+        "INTRA_OP_THREADS": "4"
+      },
+      "locust": {
+        "request_count": 14855,
+        "failure_count": 0,
+        "rps": 251.26,
+        "avg_ms": 160.88,
+        "median_ms": 170.0,
+        "p95_ms": 220.0,
+        "p99_ms": 240.0,
+        "max_ms": 322.43
+      },
+      "server_metrics": {
+        "backend": "ort_int8",
+        "enable_batching": true,
+        "enable_length_bucketing": false,
+        "max_batch_size": 16,
+        "max_wait_ms": 10,
+        "intra_op_threads": 4,
+        "total_requests": 15097,
+        "total_batches": 1002,
+        "avg_batch_size": 15.06,
+        "max_observed_batch_size": 16,
+        "rejected_requests": 0,
+        "queue_depth": 2
+      },
+      "speedup_vs_base": 0.71
+    },
+    {
+      "name": "ort_int8_bucketed_w10",
+      "label": "Group 5: ORT INT8 + Bucketed Batch (w=10ms)",
+      "config": {
+        "MODEL_BACKEND": "ort_int8",
+        "ENABLE_BATCHING": "true",
+        "ENABLE_LENGTH_BUCKETING": "true",
+        "MAX_BATCH_SIZE": "16",
+        "MAX_WAIT_MS": "10",
+        "INTRA_OP_THREADS": "4"
+      },
+      "locust": {
+        "request_count": 23432,
+        "failure_count": 0,
+        "rps": 396.76,
+        "avg_ms": 91.17,
+        "median_ms": 90.0,
+        "p95_ms": 140.0,
+        "p99_ms": 170.0,
+        "max_ms": 243.11
+      },
+      "server_metrics": {
+        "backend": "ort_int8",
+        "enable_batching": true,
+        "enable_length_bucketing": true,
+        "max_batch_size": 16,
+        "max_wait_ms": 10,
+        "intra_op_threads": 4,
+        "total_requests": 23822,
+        "total_batches": 1562,
+        "avg_batch_size": 15.25,
+        "max_observed_batch_size": 16,
+        "rejected_requests": 0,
+        "queue_depth": 0
+      },
+      "speedup_vs_base": 1.12
+    }
+  ],
+  "wait_window_sweep": [
+    {
+      "name": "sweep_u15_nobatch",
+      "label": "Wait Sweep (u=15): No Batch (w=0ms)",
+      "config": {
+        "MODEL_BACKEND": "ort_int8",
+        "ENABLE_BATCHING": "false",
+        "INTRA_OP_THREADS": "4"
+      },
+      "locust": {
+        "request_count": 11399,
+        "failure_count": 0,
+        "rps": 392.87,
+        "avg_ms": 7.9,
+        "median_ms": 7.0,
+        "p95_ms": 16.0,
+        "p99_ms": 21.0,
+        "max_ms": 53.76
+      },
+      "server_metrics": {
+        "backend": "ort_int8",
+        "enable_batching": false,
+        "enable_length_bucketing": true,
+        "max_batch_size": 16,
+        "max_wait_ms": 10,
+        "intra_op_threads": 4,
+        "total_requests": 11750,
+        "total_batches": 11750,
+        "avg_batch_size": 1.0,
+        "max_observed_batch_size": 1,
+        "rejected_requests": 0,
+        "queue_depth": 0
+      },
+      "speedup_vs_base": 1.0
+    },
+    {
+      "name": "sweep_u15_w5",
+      "label": "Wait Sweep (u=15): Bucketed Batch (w=5ms)",
+      "config": {
+        "MODEL_BACKEND": "ort_int8",
+        "ENABLE_BATCHING": "true",
+        "ENABLE_LENGTH_BUCKETING": "true",
+        "MAX_BATCH_SIZE": "16",
+        "MAX_WAIT_MS": "5",
+        "INTRA_OP_THREADS": "4"
+      },
+      "locust": {
+        "request_count": 8721,
+        "failure_count": 0,
+        "rps": 300.47,
+        "avg_ms": 19.39,
+        "median_ms": 19.0,
+        "p95_ms": 32.0,
+        "p99_ms": 38.0,
+        "max_ms": 62.06
+      },
+      "server_metrics": {
+        "backend": "ort_int8",
+        "enable_batching": true,
+        "enable_length_bucketing": true,
+        "max_batch_size": 16,
+        "max_wait_ms": 5,
+        "intra_op_threads": 4,
+        "total_requests": 8997,
+        "total_batches": 2001,
+        "avg_batch_size": 4.5,
+        "max_observed_batch_size": 15,
+        "rejected_requests": 0,
+        "queue_depth": 0
+      },
+      "speedup_vs_base": 0.76
+    },
+    {
+      "name": "sweep_u15_w10",
+      "label": "Wait Sweep (u=15): Bucketed Batch (w=10ms)",
+      "config": {
+        "MODEL_BACKEND": "ort_int8",
+        "ENABLE_BATCHING": "true",
+        "ENABLE_LENGTH_BUCKETING": "true",
+        "MAX_BATCH_SIZE": "16",
+        "MAX_WAIT_MS": "10",
+        "INTRA_OP_THREADS": "4"
+      },
+      "locust": {
+        "request_count": 7758,
+        "failure_count": 0,
+        "rps": 267.33,
+        "avg_ms": 25.43,
+        "median_ms": 25.0,
+        "p95_ms": 38.0,
+        "p99_ms": 44.0,
+        "max_ms": 67.85
+      },
+      "server_metrics": {
+        "backend": "ort_int8",
+        "enable_batching": true,
+        "enable_length_bucketing": true,
+        "max_batch_size": 16,
+        "max_wait_ms": 10,
+        "intra_op_threads": 4,
+        "total_requests": 8006,
+        "total_batches": 1357,
+        "avg_batch_size": 5.9,
+        "max_observed_batch_size": 15,
+        "rejected_requests": 0,
+        "queue_depth": 0
+      },
+      "speedup_vs_base": 0.68
+    },
+    {
+      "name": "sweep_u15_w20",
+      "label": "Wait Sweep (u=15): Bucketed Batch (w=20ms)",
+      "config": {
+        "MODEL_BACKEND": "ort_int8",
+        "ENABLE_BATCHING": "true",
+        "ENABLE_LENGTH_BUCKETING": "true",
+        "MAX_BATCH_SIZE": "16",
+        "MAX_WAIT_MS": "20",
+        "INTRA_OP_THREADS": "4"
+      },
+      "locust": {
+        "request_count": 7261,
+        "failure_count": 0,
+        "rps": 250.2,
+        "avg_ms": 29.23,
+        "median_ms": 28.0,
+        "p95_ms": 46.0,
+        "p99_ms": 51.0,
+        "max_ms": 73.08
+      },
+      "server_metrics": {
+        "backend": "ort_int8",
+        "enable_batching": true,
+        "enable_length_bucketing": true,
+        "max_batch_size": 16,
+        "max_wait_ms": 20,
+        "intra_op_threads": 4,
+        "total_requests": 7486,
+        "total_batches": 905,
+        "avg_batch_size": 8.27,
+        "max_observed_batch_size": 15,
+        "rejected_requests": 0,
+        "queue_depth": 0
+      },
+      "speedup_vs_base": 0.64
+    }
+  ],
+  "short_ticket_peak_probe": [
+    {
+      "name": "peak_pytorch_nobatch",
+      "qps": 393.9,
+      "avg_ms": 79.49,
+      "p99_ms": 88.18,
+      "avg_batch_size": 1.0
+    },
+    {
+      "name": "peak_ort_int8_nobatch",
+      "qps": 1053.7,
+      "avg_ms": 29.23,
+      "p99_ms": 35.21,
+      "avg_batch_size": 1.0
+    },
+    {
+      "name": "peak_ort_int8_batch16",
+      "qps": 1391.3,
+      "avg_ms": 18.22,
+      "p99_ms": 42.34,
+      "avg_batch_size": 15.88
+    }
+  ]
+}

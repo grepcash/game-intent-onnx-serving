@@ -1,0 +1,69 @@
+{
+  "threads": 4,
+  "alignment": {
+    "pt_vs_ort_fp32_max_abs_diff": 8.344650268554688e-07,
+    "pt_vs_ort_int8_max_abs_diff": 0.1919860541820526,
+    "sample_top1_match_pct": 100.0
+  },
+  "model_size_mb": {
+    "ort_fp32": 86.81,
+    "ort_int8": 56.11,
+    "reduction_pct": 35.4
+  },
+  "test_set_eval": {
+    "test_samples": 184,
+    "pytorch_fp32": {
+      "macro_f1": 0.9729,
+      "accuracy": 0.9728
+    },
+    "ort_fp32": {
+      "macro_f1": 0.9729,
+      "accuracy": 0.9728
+    },
+    "ort_int8": {
+      "macro_f1": 0.9784,
+      "accuracy": 0.9783
+    },
+    "int8_vs_fp32_agreement_pct": 99.46,
+    "macro_f1_drop_vs_pt": -0.0055
+  },
+  "offline_batch1_ms": {
+    "pytorch_fp32": {
+      "avg": 2.15,
+      "p50": 2.15,
+      "p99": 2.25
+    },
+    "ort_fp32": {
+      "avg": 1.18,
+      "p50": 1.18,
+      "p99": 1.24
+    },
+    "ort_int8": {
+      "avg": 0.81,
+      "p50": 0.81,
+      "p99": 0.84
+    },
+    "speedup_int8_vs_pt": 2.65
+  },
+  "offline_batch16_ms": {
+    "pytorch_fp32": {
+      "avg": 7.92,
+      "p50": 7.92,
+      "p99": 8.16,
+      "qps": 2020.2
+    },
+    "ort_fp32": {
+      "avg": 8.3,
+      "p50": 8.31,
+      "p99": 8.57,
+      "qps": 1927.7
+    },
+    "ort_int8": {
+      "avg": 9.05,
+      "p50": 9.04,
+      "p99": 9.32,
+      "qps": 1768.0
+    },
+    "speedup_int8_vs_pt": 0.88
+  }
+}

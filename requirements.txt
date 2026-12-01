@@ -1,0 +1,11 @@
+torch>=2.2.0
+transformers>=4.40.0
+tokenizers>=0.19.0
+onnx>=1.16.0
+onnxruntime>=1.18.0
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+numpy>=1.26.0
+scikit-learn>=1.4.0
+locust>=2.29.0

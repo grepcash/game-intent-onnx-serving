@@ -1,0 +1,47 @@
+{
+  "base_model": "nreimers/MiniLM-L6-H384-uncased",
+  "best_val_macro_f1": 0.9672,
+  "test_macro_f1": 0.9729,
+  "test_accuracy": 0.9728,
+  "train_samples": 1468,
+  "val_samples": 184,
+  "test_samples": 184,
+  "per_class": {
+    "payment_billing": {
+      "precision": 0.8611,
+      "recall": 1.0,
+      "f1": 0.9254,
+      "support": 31
+    },
+    "withdrawal_issue": {
+      "precision": 1.0,
+      "recall": 0.8667,
+      "f1": 0.9286,
+      "support": 30
+    },
+    "account_ban": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 31
+    },
+    "cheating_report": {
+      "precision": 1.0,
+      "recall": 0.9677,
+      "f1": 0.9836,
+      "support": 31
+    },
+    "tournament_rules": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 31
+    },
+    "technical_bug": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 30
+    }
+  }
+}
